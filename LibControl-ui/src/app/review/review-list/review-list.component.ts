@@ -1,22 +1,21 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 
 import { ButtonModule } from 'primeng/button';
-import { TableModule } from 'primeng/table';
 import { TooltipModule } from 'primeng/tooltip';
 import { ConfirmationService, MessageService } from 'primeng/api';
 
 import { ErrorHandlerService } from '../../core/error-handler.service';
+import type { Review } from '../../core/model';
 import { ReviewService } from '../review.service';
-import { Title } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-review-list',
   imports: [
     CommonModule,
     ButtonModule,
-    TableModule,
     TooltipModule,
     RouterLink
   ],
@@ -27,7 +26,7 @@ import { Title } from '@angular/platform-browser';
   styleUrl: './review-list.component.css'
 })
 export class ReviewListComponent {
-  Reviews = [];
+  Reviews: Review[] = [];
 
   constructor(
     private reviewService: ReviewService,
@@ -36,26 +35,26 @@ export class ReviewListComponent {
     private errorHandler: ErrorHandlerService,
     private title: Title,
     private router: Router
-    ){  }
+  ) { }
 
   ngOnInit(): void {
     this.title.setTitle('Suas Reviews');
     this.list();
   }
 
-  list(): void{
+  list(): void {
     this.reviewService.listByUser()
       .then(result => {
         this.Reviews = result;
       })
       .catch(error => {
         if (error.status === 401 || error.status === 403) {
-            this.router.navigate(['/login']);
+          this.router.navigate(['/login']);
         }
       });
   }
 
-  confirmRemoval(review: any): void {
+  confirmRemoval(review: Review): void {
     this.confirmation.confirm({
       message: 'Tem certeza que deseja excluir?',
       accept: () => {
@@ -64,13 +63,17 @@ export class ReviewListComponent {
     });
   }
 
-    delete(review: any): void {
+  delete(review: Review): void {
     this.reviewService.delete(review.id)
       .then(() => {
         this.list();
         this.messageService.add({ severity: 'success', detail: 'Review excluída com sucesso!' });
       })
       .catch(error => this.errorHandler.handle(error));
+  }
+
+  coverUrl(cover: string): string {
+    return `/CapasLibControl/${encodeURIComponent(cover)}`;
   }
 
 }

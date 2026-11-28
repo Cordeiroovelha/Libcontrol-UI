@@ -1,48 +1,81 @@
-<div class="container">
-  
-  <div class="p-col-12">
-    <h1>Reviews</h1>
-  </div>
+<main class="reviews-page">
+  <header class="reviews-heading">
+    <div>
+      <h1>Reviews</h1>
+      <p class="reviews-count">
+        {{ Reviews.length }} {{ Reviews.length === 1 ? 'review registrada' : 'reviews registradas' }}
+      </p>
+    </div>
+    <a pButton label="Nova review" icon="pi pi-plus" routerLink="/reviews/new" class="new-review-button"></a>
+  </header>
 
-  <div class="p-grid">
-    <div class="p-col-12">
-      <p-table [value]="Reviews" responsiveLayout="stack" [breakpoint]="'768px'">
-        <ng-template pTemplate="header">
-          <tr>
-            <th>Id</th>
-            <th>Nome</th>
-            <th>Livro</th>
-            <th>Data da Review</th>
-            <th>Nota Pessoal</th>
-            <th class="col-actions-header"></th>
-          </tr>
+  <section class="review-list" aria-label="Suas reviews">
+    <article class="review-card" *ngFor="let review of Reviews">
+      <div class="review-cover">
+        <img
+          *ngIf="review.book?.cover; else coverPlaceholder"
+          [src]="coverUrl(review.book.cover)"
+          [alt]="'Capa do livro ' + review.book.name"
+          loading="lazy"
+        >
+        <ng-template #coverPlaceholder>
+          <div class="cover-placeholder" aria-hidden="true">
+            <i class="pi pi-book"></i>
+          </div>
         </ng-template>
-        <ng-template pTemplate="body" let-Reviews>
-          <tr>
-            <td>{{ Reviews.id }}</td>
-            <td>{{ Reviews.user.name }}</td>
-            <td>{{ Reviews.book.name }}</td>
-            <td>{{ Reviews.date }}</td>
-            <td>{{ Reviews.rate }}</td>
-            <td class="col-actions">
-                <a pButton icon="pi pi-pencil" pTooltip="Editar" tooltipPosition="top"
-                [routerLink]="['/reviews', Reviews.id]"></a>
-                <button pButton icon="pi pi-trash" pTooltip="Excluir" tooltipPosition="top"
-                (click)="confirmRemoval(Reviews)"></button>
-            </td>
-          </tr>
+      </div>
+
+      <div class="review-content">
+        <div class="review-topline">
+          <div class="review-book">
+            <h2>{{ review.book?.name }}</h2>
+            <p class="review-author" *ngIf="review.book?.author">{{ review.book.author }}</p>
+          </div>
+          <div class="review-actions">
+            <a
+              pButton
+              icon="pi pi-pencil"
+              class="review-action"
+              pTooltip="Editar"
+              tooltipPosition="top"
+              [attr.aria-label]="'Editar review de ' + review.book?.name"
+              [routerLink]="['/reviews', review.id]"
+            ></a>
+            <button
+              pButton
+              icon="pi pi-trash"
+              class="review-action delete-action"
+              pTooltip="Excluir"
+              tooltipPosition="top"
+              [attr.aria-label]="'Excluir review de ' + review.book?.name"
+              (click)="confirmRemoval(review)"
+            ></button>
+          </div>
+        </div>
+
+        <div class="review-meta">
+          <span class="review-rating" [attr.aria-label]="'Nota: ' + review.rate + ' de 5'">
+            <i class="bi bi-star-fill" aria-hidden="true"></i>
+            {{ review.rate }}<span class="rating-maximum">/5</span>
+          </span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="review-date">Lido em {{ review.date }}</span>
+        </div>
+
+        <p class="review-commentary" *ngIf="review.commentary; else noCommentary">
+          {{ review.commentary }}
+        </p>
+        <ng-template #noCommentary>
+          <p class="review-commentary empty-commentary">Nenhuma resenha escrita.</p>
         </ng-template>
-      </p-table>
-      <ng-template pTemplate="emptymessage" let-columns>
-          <tr>
-            <td>
-               Nenhuma Review cadastrada.
-            </td>
-          </tr>
-        </ng-template>
+      </div>
+    </article>
+
+    <div class="empty-state" *ngIf="Reviews.length === 0">
+      <i class="pi pi-book" aria-hidden="true"></i>
+      <h2>Seu diário ainda está vazio</h2>
+      <p>Registre uma leitura e conte o que achou do livro.</p>
+      <a pButton label="Escrever primeira review" icon="pi pi-plus" routerLink="/reviews/new" class="new-review-button"></a>
     </div>
-    <div class="p-col-12">
-      <p><a pButton label="Nova Review" routerLink="/reviews/new" class="btn btn-success"></a></p>
-    </div>
-  </div>
-</div>
+  </section>
+</main>

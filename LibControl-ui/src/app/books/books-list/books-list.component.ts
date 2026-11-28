@@ -13,8 +13,7 @@ import { BooksService, type BookList } from '../books.service';
   standalone: true,
   imports: [
     CommonModule,
-    ButtonModule,
-    RouterLink
+    ButtonModule
   ],
   providers:[
     Title

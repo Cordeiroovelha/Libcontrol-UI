@@ -29,7 +29,6 @@ public class Review {
 	@NotNull
 	@Column(name = "rate")
 	private float rate;
-	@NotNull
 	@Column(name = "Commentary")
 	private String commentary;
 	@NotNull

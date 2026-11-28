@@ -12,3 +12,69 @@ button, input, .p-select  {
   width: 100%;
   margin-top: 1em;
 }
+
+.star-rating-half .star-half {
+  width: 0.5em;
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.star-rating-half input.btn-check {
+  width: auto;
+  margin: 0;
+}
+
+.star-rating-half .star-right {
+  margin-right: 0.25rem; /* Espaçamento entre estrelas inteiras */
+}
+
+.star-rating-half .star-right i {
+  margin-left: -0.5em; /* Mostra apenas a metade direita da estrela */
+}
+
+.star-rating-half .bi-star-fill {
+  color: var(--bs-secondary-bg);
+  transition: color 0.15s ease-in-out;
+}
+
+.star-rating-half input:checked ~ label .bi-star-fill,
+.star-rating-half label:hover .bi-star-fill,
+.star-rating-half label:hover ~ label .bi-star-fill {
+  color: rgb(0, 224, 84);
+}
+
+.star-rating-half input:focus-visible + label {
+  outline: 2px solid rgb(0, 224, 84);
+  outline-offset: 2px;
+}
+
+.rating-value {
+  margin: 0.4rem 0 0;
+  color: #adb5bd;
+  font-size: 0.875rem;
+}
+
+.character-counter {
+  display: block;
+  margin-top: 0.25rem;
+  color: #adb5bd;
+  text-align: right;
+}
+
+.p-button {
+  border: 1px solid #00e054 !important;
+  border-radius: 6px !important;
+  background: #00e054 !important;
+  color: #102017 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.p-button:hover {
+  transition: all 0.3s;
+  background: #00b344 !important;
+  color: #102017 !important;
+  border-color: #00b344 !important;
+}
