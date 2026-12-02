@@ -1,42 +1,79 @@
-<div class="container">
-  <form #f="ngForm" autocomplete="off" (ngSubmit)="save()">
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+      <form #f="ngForm" autocomplete="off" (ngSubmit)="save()" class="register-form">
+        <h1 class="register-title mb-4">Cadastre-se</h1>
 
-    <div class="p-grid">
-      <div class="p-col-12">
-        <h1>Cadastre-se</h1>
-      </div>
+        <div class="mb-3">
+          <label for="name" class="form-label">Nome completo</label>
+          <input
+            id="name"
+            class="form-control"
+            name="name"
+            type="text"
+            [(ngModel)]="user.name"
+            #name="ngModel"
+            required
+            minlength="3"
+            maxlength="50"
+          >
+          <app-message [control]="name" error="required" text="Informe um nome"></app-message>
+          <app-message
+            [control]="name"
+            error="minlength"
+            text="Mínimo de {{ name.errors?.minlength?.requiredLength }} caracteres. Você digitou apenas {{ name.errors?.minlength?.actualLength }}"
+          ></app-message>
+        </div>
 
-      <div class="p-col-12 p-md-9 p-fluid">
-        <label>Nome completo</label>
-        <input pInputText name="name" type="text"
-        [(ngModel)]="user.name" #name="ngModel" required minlength="3" maxlength="50">
-        <app-message [control]="name" error="required" text="Informe um nome"></app-message>
-        <app-message [control]="name" error="minlength"
-            text="Mínimo de {{ name.errors?.minlength?.requiredLength }} caracteres. Você digitou apenas {{ name.errors?.minlength?.actualLength }}"></app-message>
-      </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">E-mail</label>
+          <input
+            id="email"
+            class="form-control"
+            name="email"
+            type="email"
+            [(ngModel)]="user.email"
+            #email="ngModel"
+            required
+          >
+          <app-message [control]="email" error="required" text="Informe um e-mail"></app-message>
+        </div>
 
-      <div class="p-col-12 p-md-9 p-fluid">
-        <label>E-mail</label>
-        <input pInputText name="email" type="email"
-        [(ngModel)]="user.email" #email="ngModel" required>
-        <app-message [control]="email" error="required" text="Informe um e-mail"></app-message>
-      </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Senha</label>
+          <input
+            id="password"
+            class="form-control"
+            name="password"
+            type="password"
+            [(ngModel)]="user.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            maxlength="8"
+          >
+          <app-message
+            [control]="password"
+            error="required"
+            text="Informe uma senha de 6 a 8 caracteres."
+          ></app-message>
+          <app-message
+            [control]="password"
+            error="minlength"
+            text="Mínimo de {{ password.errors?.minlength?.requiredLength }} caracteres. Você digitou apenas {{ password.errors?.minlength?.actualLength }}"
+          ></app-message>
+        </div>
 
-
-      <div class="p-col-12 p-md-9 p-fluid">
-        <label>Senha</label>
-        <input pInputText name="password" type="password"
-        [(ngModel)]="user.password" #password="ngModel" required minlength="6" maxlength="8">
-        <app-message [control]="password" error="required" text="Informe uma senha de 6 a 8 caracteres."></app-message>
-        <app-message [control]="password" error="minlength"
-        text="Mínimo de {{ password.errors?.minlength?.requiredLength }} caracteres. Você digitou apenas {{ password.errors?.minlength?.actualLength }}"></app-message>
-      </div>
-      <div class="p-col-12">
-        <p>
-          <button pButton type="submit" label="Salvar" [disabled]="f.invalid"></button>
-        </p>
-      </div>
+        <div class="d-grid gap-2">
+          <button class="btn register-button" type="submit" [disabled]="f.invalid">
+            Salvar
+          </button>
+          <a class="btn register-back-button" routerLink="/login">
+            <i class="bi bi-arrow-90deg-left me-2" aria-hidden="true"></i>
+            Já tenho uma conta
+          </a>
+        </div>
+      </form>
     </div>
-
-  </form>
+  </div>
 </div>

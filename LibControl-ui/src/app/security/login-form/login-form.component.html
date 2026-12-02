@@ -1,34 +1,47 @@
-<div class="container">
-  {{ msg }}
-  <form autocomplete="off" #f="ngForm">
-    <div class="p-grid p-fluid login">
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-6 col-lg-4">
+      <form autocomplete="off" #f="ngForm" class="login-form">
+        <div class="login-message" role="alert">{{ msg }}</div>
 
-      <div class="p-col-12 title">
-        <h1>Login</h1>
-      </div>
+        <h1 class="login-title mb-4">Login</h1>
 
-      <div class="p-col-12">
-        <p><input pInputText type="email" name="user" placeholder="E-mail"
-          ngModel required #user>
-        </p>
-      </div>
+        <div class="mb-3">
+          <input
+            class="form-control"
+            type="email"
+            name="user"
+            placeholder="E-mail"
+            ngModel
+            required
+            #user
+          >
+        </div>
 
-      <div class="p-col-12">
-        <p>
-          <input pInputText type="password" name="password" placeholder="Senha"
-          ngModel required #password>
-        </p>
+        <div class="mb-3">
+          <input
+            class="form-control"
+            type="password"
+            name="password"
+            placeholder="Senha"
+            ngModel
+            required
+            #password
+          >
+        </div>
 
-      </div>
-
-      <div class="p-col-12">
-        <p><button pButton type="submit" label="Login" [disabled]="!f.valid"
-          (click)="login(user.value, password.value)" class="p-button"></button>
-        </p>
-        <a pButton label="Cadastrar" routerLink="/users/new"></a>
-      </div>
-
+        <div class="d-grid gap-2">
+          <button
+            class="btn login-button"
+            type="submit"
+            [disabled]="!f.valid"
+            (click)="login(user.value, password.value)"
+          >
+            Login
+          </button>
+          <a class="btn login-button" routerLink="/users/new">Cadastrar</a>
+        </div>
+      </form>
     </div>
-  </form>
-
+  </div>
 </div>

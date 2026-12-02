@@ -1,1 +1,67 @@
-<p>book-info works!</p>
+<main class="book-page">
+  <a class="back-link" routerLink="/books">
+    <i class="pi pi-arrow-left" aria-hidden="true"></i>
+    Voltar aos livros
+  </a>
+
+  <p class="page-state" *ngIf="loading" role="status">Carregando informações do livro...</p>
+
+  <section class="page-state error-state" *ngIf="!loading && errorMessage" role="alert">
+    <i class="pi pi-book" aria-hidden="true"></i>
+    <p>{{ errorMessage }}</p>
+  </section>
+
+  <article class="book-detail" *ngIf="!loading && book as currentBook">
+    <div class="book-backdrop" *ngIf="currentBook.cover" aria-hidden="true">
+      <img [src]="coverUrl(currentBook.cover)" alt="">
+    </div>
+
+    <div class="book-content">
+      <div class="book-cover">
+        <img
+          *ngIf="currentBook.cover; else coverPlaceholder"
+          [src]="coverUrl(currentBook.cover)"
+          [alt]="'Capa do livro ' + currentBook.name"
+        >
+        <ng-template #coverPlaceholder>
+          <div class="cover-placeholder" aria-hidden="true">
+            <i class="pi pi-book"></i>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="book-information">
+        <h1>{{ currentBook.name }}</h1>
+        <p class="book-author">por {{ currentBook.author }}</p>
+
+        <div class="book-rating">
+          <i class="pi pi-star-fill" aria-hidden="true"></i>
+          <span>
+            <strong>{{ currentBook.rated }}</strong>
+            <span class="rating-label">Nota da crítica</span>
+          </span>
+        </div>
+        <div class="book-bottom-row">
+          <dl class="book-facts">
+            <div>
+              <dt>Ano de publicação</dt>
+              <dd>{{ currentBook.release_date }}</dd>
+            </div>
+            <div>
+              <dt>Categoria</dt>
+              <dd>{{ currentBook.category }}</dd>
+            </div>
+          </dl>
+          <a
+            class="review-button"
+            [routerLink]="['/reviews/new']"
+            [queryParams]="{ bookId: currentBook.id }"
+          >
+            <i class="pi pi-plus" aria-hidden="true"></i>
+            Adicionar review
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>

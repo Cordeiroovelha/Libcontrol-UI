@@ -1,8 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
 import { AuthService } from '../auth.service';
 
 import { JwtHelperService, JwtModule } from '@auth0/angular-jwt';
@@ -14,8 +12,6 @@ import { Router, RouterModule } from '@angular/router';
   imports: [
     CommonModule,
     FormsModule,
-    InputTextModule,
-    ButtonModule,
     RouterModule
   ],
   providers: [

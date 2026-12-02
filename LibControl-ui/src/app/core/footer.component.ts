@@ -61,7 +61,7 @@ import { Component } from '@angular/core';
   `,
   styles: `
     footer {
-      background-color: #00E054 !important;
+      background-color: rgb(20, 24, 28) !important;
     }
 
     footer a {

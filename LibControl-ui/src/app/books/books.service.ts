@@ -27,5 +27,9 @@ export class BooksService {
   async list(): Promise<BookList[]> {
     return await firstValueFrom(this.http.get<BookList[]>(this.booksUrl));
   }
+
+  async findById(id: number): Promise<BookList> {
+    return await firstValueFrom(this.http.get<BookList>(`${this.booksUrl}/${id}`));
+  }
   
 }

@@ -4,7 +4,12 @@
   </div>
 
   <section class="books-grid" aria-label="Capas dos livros">
-    <article class="book-card" *ngFor="let livro of Livros" tabindex="0">
+    <a
+      class="book-card"
+      *ngFor="let livro of Livros"
+      [routerLink]="['/books', livro.id]"
+      [attr.aria-label]="'Ver informações de ' + livro.name"
+    >
       <img
         [src]="coverUrl(livro.cover)"
         [alt]="'Capa do livro ' + livro.name"
@@ -14,6 +19,6 @@
         <h2>{{ livro.name }}</h2>
         <p>Nota da crítica: <strong>{{ livro.rated }}</strong></p>
       </div>
-    </article>
+    </a>
   </section>
 </main>

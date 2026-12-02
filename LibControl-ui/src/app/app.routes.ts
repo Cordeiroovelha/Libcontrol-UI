@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 
 import { BooksListComponent } from './books/books-list/books-list.component';
-import { BookRegisterComponent } from './books/book-register/book-register.component';
+import { BookInfoComponent } from './books/book-info/book-info.component';
 
 import { LoginFormComponent } from './security/login-form/login-form.component';
 
@@ -18,7 +18,7 @@ export const routes: Routes = [
     { path: 'reviews', component: ReviewListComponent},
     { path: 'reviews/new', component: ReviewRegisterComponent},
     { path: 'reviews/:id', component: ReviewRegisterComponent},
-    { path: 'books/new', component: BookRegisterComponent},
+    { path: 'books/:id', component: BookInfoComponent },
     { path: 'page-not-found', component: PageNotFoundComponent },
     { path: '**', redirectTo: 'page-not-found'} // importante que seja a última rota
 ];

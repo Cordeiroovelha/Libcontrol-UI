@@ -1,11 +1,62 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+
+import { BooksService, type BookList } from '../books.service';
 
 @Component({
   selector: 'app-book-info',
-  imports: [],
+  imports: [CommonModule, RouterLink],
   templateUrl: './book-info.component.html',
   styleUrl: './book-info.component.css'
 })
 export class BookInfoComponent {
+  book: BookList | null = null;
+  loading = true;
+  errorMessage = '';
 
+  constructor(
+    private booksService: BooksService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private title: Title
+  ) { }
+
+  ngOnInit(): void {
+    this.title.setTitle('Informações do livro');
+
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    if (!Number.isInteger(id) || id < 1) {
+      this.loading = false;
+      this.errorMessage = 'Livro não encontrado.';
+      return;
+    }
+
+    this.loadBook(id);
+  }
+
+  async loadBook(id: number): Promise<void> {
+    try {
+      this.book = await this.booksService.findById(id);
+      this.title.setTitle(this.book.name);
+    } catch (error: unknown) {
+      if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 403)) {
+        this.router.navigate(['/login']);
+        return;
+      }
+
+      console.error('Não foi possível carregar as informações do livro.', error);
+      this.errorMessage = error instanceof HttpErrorResponse && error.status === 404
+        ? 'Livro não encontrado.'
+        : 'Não foi possível carregar as informações do livro. Tente novamente.';
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  coverUrl(cover: string): string {
+    return `/CapasLibControl/${encodeURIComponent(cover)}`;
+  }
 }

@@ -3,9 +3,6 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 
-import { ButtonModule } from 'primeng/button';
-import { InputTextModule } from 'primeng/inputtext';
-import { SelectModule } from 'primeng/select';
 import { MessageService } from 'primeng/api';
 import { DatePicker } from 'primeng/datepicker';
 
@@ -18,9 +15,6 @@ import { MessageComponent } from '../../shared/message/message.component';
   selector: 'app-user-register',
   imports: [
     FormsModule,
-    InputTextModule,
-    ButtonModule,
-    SelectModule,
     RouterModule,
     MessageComponent
   ],

@@ -60,21 +60,30 @@ export class ReviewRegisterComponent {
   }
 
   ngOnInit(): void {
-    this.loadBooks();
-
     const id = this.route.snapshot.paramMap.get('id');
+    const bookId = this.route.snapshot.queryParamMap.get('bookId');
+    const isNewReview = !id || id === 'new';
+    const preselectedBookId = isNewReview && bookId ? Number(bookId) : undefined;
+
+    this.loadBooks(preselectedBookId);
+
     if (id && id !== 'new') {
       this.loadReview(Number(id));
     }
     this.title.setTitle('Cadastro de Reviews');
   }
 
-  async loadBooks(): Promise<void> {
+  async loadBooks(preselectedBookId?: number): Promise<void> {
     this.loadingBooks = true;
     this.booksError = '';
 
     try {
       this.books = await this.booksService.list();
+      if (preselectedBookId !== undefined
+        && Number.isInteger(preselectedBookId)
+        && this.books.some(book => book.id === preselectedBookId)) {
+        this.review.book.id = preselectedBookId;
+      }
     } catch (error) {
       console.error('Não foi possível carregar os livros para a review.', error);
       this.booksError = 'Não foi possível carregar os livros. Tente novamente.';

@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 
-import { ButtonModule } from 'primeng/button';
-
 import { BooksService, type BookList } from '../books.service';
 
 
@@ -13,7 +11,7 @@ import { BooksService, type BookList } from '../books.service';
   standalone: true,
   imports: [
     CommonModule,
-    ButtonModule
+    RouterLink
   ],
   providers:[
     Title
