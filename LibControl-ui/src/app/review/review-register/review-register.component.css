@@ -50,8 +50,20 @@ button, input, .p-select  {
   outline-offset: 2px;
 }
 
+.rating-header {
+  /* display: flex;
+  justify-content: space-evenly; */
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.form-label {
+  margin-bottom: .5rem;
+  margin-right: 75px;
+}
+
 .rating-value {
-  margin: 0.4rem 0 0;
+  margin: 0;
   color: #adb5bd;
   font-size: 0.875rem;
 }
