@@ -1,6 +1,7 @@
 import { Title } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 
 import { BooksService, type BookList } from '../books.service';
@@ -11,6 +12,7 @@ import { BooksService, type BookList } from '../books.service';
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterLink
   ],
   providers:[
@@ -21,6 +23,25 @@ import { BooksService, type BookList } from '../books.service';
 })
 export class BooksListComponent {
   Livros: BookList[] = [];
+  showFilters = false;
+  selectedCategory = '';
+  selectedRated: number | null = null;
+
+  get categories(): string[] {
+    return [...new Set(this.Livros.map(livro => livro.category))].sort();
+  }
+
+  get ratings(): number[] {
+    return [...new Set(this.Livros.map(livro => livro.rated))]
+      .sort((a, b) => b - a);
+  }
+
+  get filteredBooks(): BookList[] {
+    return this.Livros.filter(livro =>
+      (!this.selectedCategory || livro.category === this.selectedCategory) &&
+      (this.selectedRated === null || livro.rated === this.selectedRated)
+    );
+  }
 
   constructor(
     private booksService: BooksService,

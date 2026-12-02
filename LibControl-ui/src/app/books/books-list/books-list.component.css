@@ -17,10 +17,70 @@
   font-size: 1.75rem;
 }
 
+.filters-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 241, 255, 0.35);
+  border-radius: 6px;
+  background: rgb(0, 224, 84);
+  color: black;
+  cursor: pointer;
+}
+
+.filters-toggle:hover {
+  background: rgb(0, 172, 28);
+}
+
+.filters-toggle:focus {
+  background-color: rgb(0, 172, 28);
+  outline: 2px solid #dcf1ff;
+  outline-offset: 2px;
+}
+
+.filters-toggle:focus-visible {
+  outline: 2px solid #dcf1ff;
+  outline-offset: 2px;
+}
+
+.books-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.books-filters label {
+  display: grid;
+  gap: 6px;
+  color: #dcf1ff;
+  font-size: 0.9rem;
+}
+
+.books-filters select {
+  min-width: 190px;
+  padding: 8px 10px;
+  border: 1px solid rgba(220, 241, 255, 0.35);
+  border-radius: 6px;
+  background: #20272d;
+  color: #ffffff;
+}
+
+.books-filters select:focus-visible {
+  outline: 2px solid #dcf1ff;
+  outline-offset: 2px;
+}
+
 .books-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
+}
+
+.empty-state {
+  margin: 24px 0;
+  color: #dcf1ff;
 }
 
 .book-card {

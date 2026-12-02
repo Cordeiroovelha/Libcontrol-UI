@@ -1,12 +1,49 @@
 <main class="books-page">
   <div class="books-heading">
     <h1>Livros</h1>
+    <button
+      type="button"
+      class="filters-toggle"
+      (click)="showFilters = !showFilters"
+      [attr.aria-expanded]="showFilters"
+      aria-controls="books-filters"
+    >
+      <i class="bi bi-filter" aria-hidden="true"></i>
+      Filtros
+    </button>
   </div>
+
+  <section
+    id="books-filters"
+    class="books-filters"
+    aria-label="Filtros de livros"
+    *ngIf="showFilters"
+  >
+    <label>
+      Categoria
+      <select [(ngModel)]="selectedCategory">
+        <option value="">Todas as categorias</option>
+        <option *ngFor="let category of categories" [value]="category">
+          {{ category }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Nota da crítica
+      <select [(ngModel)]="selectedRated">
+        <option [ngValue]="null">Todas as notas</option>
+        <option *ngFor="let rating of ratings" [ngValue]="rating">
+          {{ rating }}
+        </option>
+      </select>
+    </label>
+  </section>
 
   <section class="books-grid" aria-label="Capas dos livros">
     <a
       class="book-card"
-      *ngFor="let livro of Livros"
+      *ngFor="let livro of filteredBooks"
       [routerLink]="['/books', livro.id]"
       [attr.aria-label]="'Ver informações de ' + livro.name"
     >
@@ -21,4 +58,8 @@
       </div>
     </a>
   </section>
+
+  <p class="empty-state" *ngIf="filteredBooks.length === 0">
+    Nenhum livro encontrado com esses filtros.
+  </p>
 </main>
