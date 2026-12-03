@@ -67,4 +67,18 @@ export class Review {
     }
 }
 
+export interface ReviewTypeStatistic {
+    category: string;
+    total: number;
+}
 
+export interface ReviewStatistics {
+    totalReviews: number;
+    byCategory: ReviewTypeStatistic[];
+    byRate: ReviewRateStatistic[];
+}
+
+export interface ReviewRateStatistic {
+    rate: number;
+    total: number;
+}

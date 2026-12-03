@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,6 +19,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.edu.ifsp.web2.bibliotecacontrol.domain.model.Review;
 import br.edu.ifsp.web2.bibliotecacontrol.repository.ReviewRepository;
+import br.edu.ifsp.web2.bibliotecacontrol.repository.projection.ReviewStatistic;
 import br.edu.ifsp.web2.bibliotecacontrol.service.ReviewService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -35,6 +37,11 @@ public class ReviewResource {
 	@GetMapping
 	public List<Review> findAll() {
 		return reviewRepository.findAll();
+	}
+	
+	@GetMapping("/statistics")
+	public ReviewStatistic statistics(Authentication authentication) {
+		return reviewService.statistics(authentication.getName());
 	}
 	
 	@GetMapping("/{id}")

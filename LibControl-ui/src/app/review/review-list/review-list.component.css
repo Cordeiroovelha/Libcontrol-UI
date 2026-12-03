@@ -72,6 +72,12 @@
   background: #29343c;
 }
 
+.review-cover-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .review-cover img {
   display: block;
   width: 100%;

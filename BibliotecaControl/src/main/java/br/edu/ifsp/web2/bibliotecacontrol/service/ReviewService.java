@@ -14,6 +14,9 @@ import br.edu.ifsp.web2.bibliotecacontrol.domain.model.User;
 import br.edu.ifsp.web2.bibliotecacontrol.repository.BookRepository;
 import br.edu.ifsp.web2.bibliotecacontrol.repository.ReviewRepository;
 import br.edu.ifsp.web2.bibliotecacontrol.repository.UserRepository;
+import br.edu.ifsp.web2.bibliotecacontrol.repository.projection.ReviewStatistic;
+import br.edu.ifsp.web2.bibliotecacontrol.repository.projection.ReviewRateStatistic;
+import br.edu.ifsp.web2.bibliotecacontrol.repository.projection.ReviewTypeStatistic;
 
 @Service
 public class ReviewService {
@@ -51,6 +54,18 @@ public class ReviewService {
 			return reviewRepository.findByBook(book.get());
 		}
 		return null;
+	}
+	
+	public ReviewStatistic statistics(String email) {
+		List<ReviewTypeStatistic> byCategory = reviewRepository.statisticsByCategory(email);
+		List<ReviewRateStatistic> byRate = reviewRepository.statisticsByRate(email);
+		
+		long totalReviews = 0;
+		for(ReviewTypeStatistic statistic : byCategory) {
+			totalReviews += statistic.total();
+		}
+		
+		return new ReviewStatistic(totalReviews, byCategory, byRate);
 	}
 	
 }

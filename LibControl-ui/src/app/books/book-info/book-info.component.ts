@@ -1,5 +1,5 @@
+import { CommonModule, Location } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -21,6 +21,7 @@ export class BookInfoComponent {
     private booksService: BooksService,
     private route: ActivatedRoute,
     private router: Router,
+    private location: Location,
     private title: Title
   ) { }
 
@@ -58,5 +59,9 @@ export class BookInfoComponent {
 
   coverUrl(cover: string): string {
     return `/CapasLibControl/${encodeURIComponent(cover)}`;
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 }

@@ -12,12 +12,18 @@
   <section class="review-list" aria-label="Suas reviews">
     <article class="review-card" *ngFor="let review of Reviews">
       <div class="review-cover">
-        <img
+        <a
           *ngIf="review.book?.cover; else coverPlaceholder"
-          [src]="coverUrl(review.book.cover)"
-          [alt]="'Capa do livro ' + review.book.name"
-          loading="lazy"
+          class="review-cover-link"
+          [routerLink]="['/books', review.book.id]"
+          [attr.aria-label]="'Ver informações de ' + review.book.name"
         >
+          <img
+            [src]="coverUrl(review.book.cover)"
+            [alt]="'Capa do livro ' + review.book.name"
+            loading="lazy"
+          >
+        </a>
         <ng-template #coverPlaceholder>
           <div class="cover-placeholder" aria-hidden="true">
             <i class="pi pi-book"></i>

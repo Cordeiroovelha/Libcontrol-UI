@@ -26,6 +26,14 @@ h2 {
   color: black !important;
 }
 
+.review-confirmation-button.p-button,
+.review-confirmation-button.p-button:hover {
+  border: 1px solid #00e054 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #00e054 !important;
+}
+
 .col-actions-header {
   width: 120px;
 }
@@ -44,4 +52,8 @@ h2 {
     width: 1170px;
     margin: 0 auto;
   }
+}
+
+.ng-tns-c2196985156-2 p-dialog-header-actions {
+  color: #00e054 !important;
 }

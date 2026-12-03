@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../security/auth.service';
-import { Review } from '../core/model';
+import { Review, ReviewStatistics } from '../core/model';
 
 import moment from 'moment';
 
@@ -62,5 +62,11 @@ export class ReviewService {
 
   private stringToDate(review: Review): void {
     review.date = moment(review.date, 'DD/MM/YYYY').toDate();
+  }
+
+  async statistics(): Promise<ReviewStatistics> {
+    return await firstValueFrom(
+      this.http.get<ReviewStatistics>(`${this.reviewUrl}/statistics`)
+    );
   }
 }

@@ -1,8 +1,8 @@
 <main class="book-page">
-  <a class="back-link" routerLink="/books">
+  <button type="button" class="back-link" (click)="goBack()">
     <i class="pi pi-arrow-left" aria-hidden="true"></i>
-    Voltar aos livros
-  </a>
+    Voltar
+  </button>
 
   <p class="page-state" *ngIf="loading" role="status">Carregando informações do livro...</p>
 
