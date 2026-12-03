@@ -3,6 +3,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../security/auth.service';
 import { Review, ReviewStatistics } from '../core/model';
+import { environment } from '../../environments/environment';
 
 import moment from 'moment';
 
@@ -11,7 +12,7 @@ import moment from 'moment';
 })
 export class ReviewService {
 
-  reviewUrl = 'http://localhost:8080/reviews';
+  reviewUrl = `${environment.apiUrl}/reviews`;
 
   email: any;
 

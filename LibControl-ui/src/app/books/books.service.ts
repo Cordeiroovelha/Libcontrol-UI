@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface BookOption {
   id: number;
@@ -20,7 +21,7 @@ export interface BookList extends BookOption {
 })
 export class BooksService {
 
-  booksUrl = 'http://localhost:8080/books';
+  booksUrl = `${environment.apiUrl}/books`;
 
   constructor(private http: HttpClient) { }
 

@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 import { User } from '../core/model';
 
@@ -9,7 +10,7 @@ import { User } from '../core/model';
 })
 export class UserService {
 
-  usersUrl = 'http://localhost:8080/user';
+  usersUrl = `${environment.apiUrl}/users`;
 
   constructor(private http: HttpClient) { }
 
