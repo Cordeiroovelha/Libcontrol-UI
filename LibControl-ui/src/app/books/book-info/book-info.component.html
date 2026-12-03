@@ -34,12 +34,21 @@
         <h1>{{ currentBook.name }}</h1>
         <p class="book-author">por {{ currentBook.author }}</p>
 
-        <div class="book-rating">
-          <i class="pi pi-star-fill" aria-hidden="true"></i>
-          <span>
-            <strong>{{ currentBook.rated }}</strong>
-            <span class="rating-label">Nota da crítica</span>
-          </span>
+        <div class="book-ratings">
+          <div class="book-rating">
+            <i class="pi pi-star-fill" aria-hidden="true"></i>
+            <span>
+              <strong>{{ currentBook.rated }}</strong>
+              <span class="rating-label">Nota da crítica</span>
+            </span>
+          </div>
+          <div class="book-rating" *ngIf="userReview as review">
+            <i class="pi pi-star-fill" aria-hidden="true"></i>
+            <span>
+              <strong>{{ review.rate }}</strong>
+              <span class="rating-label">Sua nota</span>
+            </span>
+          </div>
         </div>
         <div class="book-bottom-row">
           <dl class="book-facts">
@@ -52,14 +61,22 @@
               <dd>{{ currentBook.category }}</dd>
             </div>
           </dl>
-          <a
-            class="review-button"
-            [routerLink]="['/reviews/new']"
-            [queryParams]="{ bookId: currentBook.id }"
-          >
-            <i class="pi pi-plus" aria-hidden="true"></i>
-            Adicionar review
-          </a>
+          <ng-container *ngIf="!userReviewLoading && !userReviewErrorMessage">
+            <a
+              class="review-button"
+              [routerLink]="userReview ? ['/reviews', userReview.id] : ['/reviews/new']"
+              [queryParams]="userReview ? null : { bookId: currentBook.id }"
+            >
+              <i [class]="userReview ? 'pi pi-pencil' : 'pi pi-plus'" aria-hidden="true"></i>
+              {{ userReview ? 'Editar review' : 'Adicionar review' }}
+            </a>
+          </ng-container>
+          <span *ngIf="userReviewLoading" class="review-status" role="status">
+            Verificando sua review...
+          </span>
+          <span *ngIf="userReviewErrorMessage" class="review-status" role="alert">
+            {{ userReviewErrorMessage }}
+          </span>
         </div>
       </div>
     </div>

@@ -118,6 +118,13 @@
   font-size: 1.1rem;
 }
 
+.book-ratings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
 .book-rating {
   display: inline-flex;
   align-items: center;
@@ -141,6 +148,11 @@
   margin-top: 3px;
   color: #aebdc7;
   font-size: 0.8rem;
+}
+
+.review-status {
+  color: #aebdc7;
+  font-size: 0.85rem;
 }
 
 .review-button {

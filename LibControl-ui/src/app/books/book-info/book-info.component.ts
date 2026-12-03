@@ -4,6 +4,9 @@ import { Component } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
+import { Review } from '../../core/model';
+import { AuthService } from '../../security/auth.service';
+import { ReviewService } from '../../review/review.service';
 import { BooksService, type BookList } from '../books.service';
 
 @Component({
@@ -14,11 +17,16 @@ import { BooksService, type BookList } from '../books.service';
 })
 export class BookInfoComponent {
   book: BookList | null = null;
+  userReview: Review | null = null;
+  userReviewLoading = false;
+  userReviewErrorMessage = '';
   loading = true;
   errorMessage = '';
 
   constructor(
     private booksService: BooksService,
+    private reviewService: ReviewService,
+    private auth: AuthService,
     private route: ActivatedRoute,
     private router: Router,
     private location: Location,
@@ -42,6 +50,7 @@ export class BookInfoComponent {
     try {
       this.book = await this.booksService.findById(id);
       this.title.setTitle(this.book.name);
+      await this.loadUserReview(id);
     } catch (error: unknown) {
       if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 403)) {
         this.router.navigate(['/login']);
@@ -54,6 +63,27 @@ export class BookInfoComponent {
         : 'Não foi possível carregar as informações do livro. Tente novamente.';
     } finally {
       this.loading = false;
+    }
+  }
+
+  private async loadUserReview(bookId: number): Promise<void> {
+    if (!this.auth.jwtPayload?.sub) {
+      return;
+    }
+
+    this.userReviewLoading = true;
+    try {
+      const reviews = await this.reviewService.listByUser();
+      this.userReview = reviews.find(review => Number(review.book?.id) === bookId) ?? null;
+    } catch (error: unknown) {
+      if (error instanceof HttpErrorResponse && (error.status === 401 || error.status === 403)) {
+        this.router.navigate(['/login']);
+      }
+
+      console.error('Não foi possível verificar a review do usuário para este livro.', error);
+      this.userReviewErrorMessage = 'Não foi possível verificar sua review.';
+    } finally {
+      this.userReviewLoading = false;
     }
   }
 

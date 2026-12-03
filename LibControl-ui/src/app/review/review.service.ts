@@ -20,9 +20,9 @@ export class ReviewService {
     private auth: AuthService,
   ) { }
 
-  async listByUser(): Promise<any> {
+  async listByUser(): Promise<Review[]> {
     this.email = this.auth.jwtPayload?.sub;
-    return await firstValueFrom(this.http.get(`${this.reviewUrl}/user/${this.email}`));
+    return await firstValueFrom(this.http.get<Review[]>(`${this.reviewUrl}/user/${this.email}`));
   }
 
   async add(review: Review): Promise<Review> {

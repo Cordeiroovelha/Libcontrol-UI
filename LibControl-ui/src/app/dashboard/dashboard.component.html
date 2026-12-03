@@ -1,1 +1,158 @@
-<p>dashboard works!</p>
+<main class="dashboard-page">
+  <header class="profile-header">
+    <div class="profile-avatar" aria-hidden="true">
+      {{ (auth.jwtPayload?.name || 'L').charAt(0) | uppercase }}
+    </div>
+    <div class="profile-info">
+      <p class="profile-eyebrow">Perfil</p>
+      <h1>{{ auth.jwtPayload?.name || 'Seu perfil' }}</h1>
+      <p class="pais">
+        <i class="bi bi-geo"></i> Brasil
+      </p>
+    </div>
+    <div class="profile-actions">
+      <a class="profile-action" routerLink="/reviews">
+        <i class="bi bi-journal-text" aria-hidden="true"></i>
+        Minhas reviews
+      </a>
+      <a class="profile-action primary-action" routerLink="/reviews/new">
+        <i class="bi bi-plus-lg" aria-hidden="true"></i>
+        Nova review
+      </a>
+    </div>
+  </header>
+
+  <section class="dashboard-content" aria-label="Resumo do seu perfil">
+    <div class="section-heading">
+      <div>
+        <p class="section-eyebrow">SEU PERFIL</p>
+        <h2>Diário de leitura</h2>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <article class="summary-card">
+        <span class="summary-label">Reviews</span>
+        <strong>{{ statistics.totalReviews }}</strong>
+        <span class="summary-caption">livros avaliados</span>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Sua nota média</span>
+        <strong>
+          <ng-container *ngIf="averageRating !== null; else noAverage">
+            {{ averageRating | number: '1.1-1' }}<span class="out-of"> / 5</span>
+          </ng-container>
+          <ng-template #noAverage>—</ng-template>
+        </strong>
+        <span class="summary-caption">entre suas avaliações</span>
+      </article>
+    </div>
+
+    <div class="dashboard-columns">
+      <section class="dashboard-panel rating-panel" aria-labelledby="ratings-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-eyebrow">COMO VOCÊ AVALIA</p>
+            <h2 id="ratings-title">Distribuição de notas</h2>
+          </div>
+        </div>
+
+        <div class="rating-list" *ngIf="ratingDistribution.length; else noRatings">
+          <div class="rating-row" *ngFor="let item of ratingDistribution">
+            <span class="rating-value">{{ item.rate }}</span>
+            <i class="bi bi-star-fill rating-star" aria-hidden="true"></i>
+            <div
+              class="rating-track"
+              role="meter"
+              [attr.aria-label]="item.total + (item.total === 1 ? ' review' : ' reviews') + ' com nota ' + item.rate"
+              [attr.aria-valuenow]="item.total"
+              [attr.aria-valuemin]="0"
+              [attr.aria-valuemax]="maxRatingCount"
+            >
+              <span class="rating-fill" [style.width.%]="ratingPercentage(item.total)"></span>
+            </div>
+            <span class="rating-total">{{ item.total }}</span>
+          </div>
+        </div>
+        <ng-template #noRatings>
+          <p class="panel-empty">Suas notas aparecerão aqui depois da primeira review.</p>
+        </ng-template>
+      </section>
+
+      <section class="dashboard-panel category-panel" aria-labelledby="categories-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-eyebrow">O QUE VOCÊ LÊ</p>
+            <h2 id="categories-title">Categorias favoritas</h2>
+          </div>
+        </div>
+
+        <div class="category-list" *ngIf="statistics.byCategory.length; else noCategories">
+          <div class="category-row" *ngFor="let item of statistics.byCategory">
+            <span class="category-name">{{ typeLabels[item.category] || item.category }}</span>
+            <span class="category-count">
+              {{ item.total }} {{ item.total === 1 ? 'review' : 'reviews' }}
+            </span>
+          </div>
+        </div>
+        <ng-template #noCategories>
+          <p class="panel-empty">As categorias dos livros avaliados aparecerão aqui.</p>
+        </ng-template>
+      </section>
+    </div>
+
+    <section class="dashboard-panel recent-panel" aria-labelledby="recent-title">
+      <div class="panel-heading recent-heading">
+        <div>
+          <p class="section-eyebrow">SEU DIÁRIO</p>
+          <h2 id="recent-title">Reviews recentes</h2>
+        </div>
+        <a class="text-link" routerLink="/reviews" *ngIf="reviews.length">
+          Ver todas <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="recent-grid" *ngIf="recentReviews.length; else noReviews">
+        <article class="recent-card" *ngFor="let review of recentReviews">
+          <a
+            class="recent-cover"
+            [routerLink]="['/books', review.book?.id]"
+            [attr.aria-label]="'Ver informações de ' + review.book?.name"
+          >
+            <img
+              *ngIf="review.book?.cover; else coverPlaceholder"
+              [src]="coverUrl(review.book.cover)"
+              [alt]="'Capa do livro ' + review.book.name"
+              loading="lazy"
+            >
+            <ng-template #coverPlaceholder>
+              <span class="cover-placeholder" aria-hidden="true">
+                <i class="bi bi-book"></i>
+              </span>
+            </ng-template>
+          </a>
+          <div class="recent-details">
+            <a class="recent-book-title" [routerLink]="['/books', review.book?.id]">
+              {{ review.book?.name }}
+            </a>
+            <span class="recent-author" *ngIf="review.book?.author">{{ review.book.author }}</span>
+            <div class="recent-meta">
+              <span class="recent-rating">
+                <i class="bi bi-star-fill" aria-hidden="true"></i> {{ review.rate }}
+              </span>
+              <span>{{ review.date }}</span>
+            </div>
+            <p class="recent-commentary" *ngIf="review.commentary">{{ review.commentary }}</p>
+          </div>
+        </article>
+      </div>
+      <ng-template #noReviews>
+        <div class="empty-diary">
+          <i class="bi bi-journal-plus" aria-hidden="true"></i>
+          <p>Seu diário ainda está vazio.</p>
+          <a class="text-link" routerLink="/reviews/new">Registre sua primeira review</a>
+        </div>
+      </ng-template>
+    </section>
+  </section>
+</main>

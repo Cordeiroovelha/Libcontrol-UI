@@ -1,7 +1,8 @@
 import { Component, LOCALE_ID } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 import { ErrorHandler } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, registerLocaleData } from '@angular/common';
+import localePt from '@angular/common/locales/pt';
 
 import { ToastModule} from 'primeng/toast';
 import { ConfirmDialogModule } from 'primeng/confirmdialog'
@@ -11,6 +12,8 @@ import { AuthService } from './security/auth.service';
 import { NavbarComponent } from './core/navbar/navbar.component';
 import { ErrorHandlerService } from './core/error-handler.service';
 import { FooterComponent } from './core/footer.component';
+
+registerLocaleData(localePt, 'pt-BR');
 
 @Component({
   selector: 'app-root',
