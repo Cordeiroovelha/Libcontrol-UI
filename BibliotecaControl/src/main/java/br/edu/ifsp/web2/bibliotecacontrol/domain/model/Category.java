@@ -6,7 +6,9 @@ public enum Category {
 	FILOSOFIA("Filosofia"),
 	GASTRONOMIA("Gastronomia"),
 	NACIONAL("Nacional"),
-	INTERNACIONAL("Internacional");
+	INTERNACIONAL("Internacional"),
+	INFANTOJUVENIL("Infantojuvenil"),
+	ROMANCE("Romance");
 
 	private String Category;
 	

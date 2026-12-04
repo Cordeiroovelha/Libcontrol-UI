@@ -90,3 +90,18 @@ button, input, .p-select  {
   color: #102017 !important;
   border-color: #00b344 !important;
 }
+
+.book-search::placeholder {
+  color: #adb5bd;
+  opacity: 1;
+}
+
+.bg-dark {
+  background-color: rgb(9, 9, 11) !important;
+  border-color: #52525b !important;
+}
+
+.form-control::placeholder {
+  color: #adb5bd;
+  opacity: 1;
+}

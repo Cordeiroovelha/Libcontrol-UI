@@ -67,6 +67,27 @@
   color: #ffffff;
 }
 
+.rating-filter {
+  display: grid;
+  min-width: 220px;
+  gap: 6px;
+  color: #dcf1ff;
+  font-size: 0.9rem;
+}
+
+.rating-filter input {
+  accent-color: rgb(0, 224, 84);
+}
+
+.rating-filter input:focus-visible {
+  outline: 2px solid #dcf1ff;
+  outline-offset: 2px;
+}
+
+.rating-filter output {
+  color: #ffffff;
+}
+
 .books-filters select:focus-visible {
   outline: 2px solid #dcf1ff;
   outline-offset: 2px;

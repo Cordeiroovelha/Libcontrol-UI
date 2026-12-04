@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
-import { AuthService } from '../security/auth.service';
 import { Review, ReviewStatistics } from '../core/model';
 import { environment } from '../../environments/environment';
 
@@ -14,16 +13,12 @@ export class ReviewService {
 
   reviewUrl = `${environment.apiUrl}/reviews`;
 
-  email: any;
-
   constructor(
-    private http: HttpClient,
-    private auth: AuthService,
+    private http: HttpClient
   ) { }
 
   async listByUser(): Promise<Review[]> {
-    this.email = this.auth.jwtPayload?.sub;
-    return await firstValueFrom(this.http.get<Review[]>(`${this.reviewUrl}/user/${this.email}`));
+    return await firstValueFrom(this.http.get<Review[]>(`${this.reviewUrl}/user`));
   }
 
   async add(review: Review): Promise<Review> {

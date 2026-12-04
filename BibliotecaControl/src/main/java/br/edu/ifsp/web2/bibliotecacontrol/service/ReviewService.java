@@ -42,10 +42,7 @@ public class ReviewService {
 	
 	public List<Review> findByUser(String email){
 		Optional<User> user = userRepository.findByEmail(email);
-		if(user.isPresent()) {
-			return reviewRepository.findByUser(user.get());
-		}
-		return null;
+		return user.map(reviewRepository::findByUser).orElseGet(List::of);
 	}
 	
 	public List<Review> findByBook(Long idBook){

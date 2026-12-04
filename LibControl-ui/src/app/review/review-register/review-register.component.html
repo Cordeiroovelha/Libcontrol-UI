@@ -8,25 +8,40 @@
 
       <div class="p-col-12 p-md-6 my-2 p-fluid">
         <label class="calendar">Data</label>
-        <p-datepicker [style]="{'width':'100%'}" [inputStyle]="{'width':'100%'}" dateFormat="dd/mm/yy"
-        [(ngModel)]="review.date" name="date" #date="ngModel" required></p-datepicker>
+        <p-datepicker 
+          [style]="{'width':'100%'}" 
+          [inputStyle]="{'width':'100%'}" 
+          dateFormat="dd/mm/yy"
+          placeholder="Selecione uma data"
+          [(ngModel)]="review.date" 
+          name="date" 
+          #date="ngModel" required>
+        </p-datepicker>
         <app-message [control]="date" error="required" text="Informe uma data"></app-message>
       </div>
 
       <div class="p-col-12 p-md-9 my-2 p-fluid">
-        <label for="book">Livro</label>
-        <select
-          id="book"
-          class="p-inputtext p-component"
-          [(ngModel)]="review.book.id"
-          name="book"
+        <label for="book-search">Livro</label>
+        <input
+          id="book-search"
+          class="form-control bg-dark text-white book-search"
+          type="text"
+          list="book-options"
+          [(ngModel)]="bookSearch"
+          (ngModelChange)="onBookSearchChange($event)"
+          name="bookName"
+          #bookNameInput="ngModel"
+          placeholder="Buscar pelo nome do livro"
           [disabled]="loadingBooks || books.length === 0"
-          style="width: 100%">
-          <option [ngValue]="null" disabled>Selecione um livro</option>
-          <option *ngFor="let book of books" [ngValue]="book.id">
-            {{ book.name }}
+          required>
+        <datalist id="book-options">
+          <option *ngFor="let book of books" [value]="book.name">
           </option>
-        </select>
+        </datalist>
+        <app-message [control]="bookNameInput" error="required" text="Selecione um livro"></app-message>
+        <small *ngIf="bookNameInput.touched && bookSearch && review.book.id == null" class="p-error">
+          Selecione um livro da lista.
+        </small>
         <small *ngIf="loadingBooks">Carregando livros...</small>
         <small *ngIf="booksError" class="p-error">{{ booksError }}</small>
         <small *ngIf="!loadingBooks && !booksError && books.length === 0">
@@ -96,7 +111,7 @@
             icon="bi bi-bookmark"
             type="submit" 
             label="Salvar" 
-            [disabled]="f.invalid">
+            [disabled]="f.invalid || review.book.id == null">
           </button>
           <button 
           pButton type="button" 

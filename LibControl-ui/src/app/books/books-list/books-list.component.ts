@@ -25,21 +25,18 @@ export class BooksListComponent {
   Livros: BookList[] = [];
   showFilters = false;
   selectedCategory = '';
-  selectedRated: number | null = null;
+  minimumRated = 0;
+  maximumRated = 5;
 
   get categories(): string[] {
     return [...new Set(this.Livros.map(livro => livro.category))].sort();
   }
 
-  get ratings(): number[] {
-    return [...new Set(this.Livros.map(livro => livro.rated))]
-      .sort((a, b) => b - a);
-  }
-
   get filteredBooks(): BookList[] {
     return this.Livros.filter(livro =>
       (!this.selectedCategory || livro.category === this.selectedCategory) &&
-      (this.selectedRated === null || livro.rated === this.selectedRated)
+      livro.rated >= this.minimumRated &&
+      livro.rated <= this.maximumRated
     );
   }
 

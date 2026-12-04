@@ -42,7 +42,7 @@ export class ReviewRegisterComponent {
   review: Review;
 
   books: BookOption[] = [];
-  selectedBook: BookOption | null = null;
+  bookSearch = '';
   loadingBooks = false;
   booksError = '';
 
@@ -56,7 +56,7 @@ export class ReviewRegisterComponent {
     private router: Router,
     private title: Title
   ) { 
-    this.review = new Review(this.auth.jwtPayload?.user_id, this.selectedBook?.id);
+    this.review = new Review(this.auth.jwtPayload?.user_id, null);
   }
 
   ngOnInit(): void {
@@ -78,18 +78,38 @@ export class ReviewRegisterComponent {
     this.booksError = '';
 
     try {
-      this.books = await this.booksService.list();
+      this.books = (await this.booksService.list()).sort((firstBook, secondBook) =>
+        firstBook.name.localeCompare(secondBook.name, 'pt-BR', { sensitivity: 'base' })
+      );
       if (preselectedBookId !== undefined
         && Number.isInteger(preselectedBookId)
         && this.books.some(book => book.id === preselectedBookId)) {
         this.review.book.id = preselectedBookId;
       }
+      this.syncBookSearch();
     } catch (error) {
       console.error('Não foi possível carregar os livros para a review.', error);
       this.booksError = 'Não foi possível carregar os livros. Tente novamente.';
     } finally {
       this.loadingBooks = false;
     }
+  }
+
+  onBookSearchChange(name: string): void {
+    this.bookSearch = name;
+    const normalizedName = this.normalizeBookName(name);
+    const selectedBook = this.books.find(
+      book => this.normalizeBookName(book.name) === normalizedName
+    );
+    this.review.book.id = selectedBook?.id ?? null;
+  }
+
+  private syncBookSearch(): void {
+    this.bookSearch = this.books.find(book => book.id === this.review.book.id)?.name ?? '';
+  }
+
+  private normalizeBookName(name: string): string {
+    return name.trim().toLocaleLowerCase();
   }
 
   get editing(): boolean {
@@ -101,6 +121,7 @@ export class ReviewRegisterComponent {
     .then(review => {
       if(review){
         this.review = review;
+        this.syncBookSearch();
       }
     })
     .catch(error => this.errorHandler.handle(error));
@@ -122,7 +143,8 @@ export class ReviewRegisterComponent {
           this.review = review;
         } else {
           this.errorHandler.handle(new Error('Atividade não encontrada.'));
-          this.review = new Review(this.auth.jwtPayload?.user_id, this.selectedBook?.id);
+          this.review = new Review(this.auth.jwtPayload?.user_id, null);
+          this.bookSearch = '';
         }
       })
       .catch(error => this.errorHandler.handle(error));
@@ -139,7 +161,8 @@ export class ReviewRegisterComponent {
   }
 
   new(reviewForm: NgForm){
-    this.review = new Review(this.auth.jwtPayload?.user_id, this.selectedBook?.id);
+    this.review = new Review(this.auth.jwtPayload?.user_id, null);
+    this.bookSearch = '';
     reviewForm.reset();
     this.router.navigate(['/reviews/new']);
   }

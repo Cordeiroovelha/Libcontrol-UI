@@ -29,15 +29,37 @@
       </select>
     </label>
 
-    <label>
-      Nota da crítica
-      <select [(ngModel)]="selectedRated">
-        <option [ngValue]="null">Todas as notas</option>
-        <option *ngFor="let rating of ratings" [ngValue]="rating">
-          {{ rating }}
-        </option>
-      </select>
-    </label>
+    <div class="rating-filter">
+      <label for="minimum-rated">Nota mínima da crítica</label>
+      <input
+        id="minimum-rated"
+        type="range"
+        min="0"
+        max="5"
+        step="0.5"
+        [(ngModel)]="minimumRated"
+        [attr.aria-valuetext]="minimumRated === 0 ? 'Todas as notas' : minimumRated + ' de 5 ou mais'"
+      >
+      <output for="minimum-rated">
+        {{ minimumRated === 0 ? 'Todas as notas' : minimumRated + ' de 5 ou mais' }}
+      </output>
+    </div>
+
+    <div class="rating-filter">
+      <label for="maximum-rated">Nota máxima da crítica</label>
+      <input
+        id="maximum-rated"
+        type="range"
+        min="0"
+        max="5"
+        step="0.5"
+        [(ngModel)]="maximumRated"
+        [attr.aria-valuetext]="maximumRated === 5 ? 'Todas as notas' : maximumRated + ' de 5 ou menos'"
+      >
+      <output for="maximum-rated">
+        {{ maximumRated === 5 ? 'Todas as notas' : maximumRated + ' de 5 ou menos' }}
+      </output>
+    </div>
   </section>
 
   <section class="books-grid" aria-label="Capas dos livros">

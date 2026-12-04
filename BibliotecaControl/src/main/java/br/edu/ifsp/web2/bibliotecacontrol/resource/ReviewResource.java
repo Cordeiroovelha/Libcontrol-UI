@@ -52,13 +52,9 @@ public class ReviewResource {
 		return ResponseEntity.notFound().build();
 	}
 	
-	@GetMapping("/user/{email}")
-	public ResponseEntity<List<Review>> listByUser(@PathVariable String email){
-		List<Review> review = reviewService.findByUser(email);
-		if(!review.isEmpty()) {
-			return ResponseEntity.ok(review);
-		}
-		return ResponseEntity.notFound().build();
+	@GetMapping("/user")
+	public List<Review> listByUser(Authentication authentication){
+		return reviewService.findByUser(authentication.getName());
 	}	
 	
 	@GetMapping("/books/{id}")
