@@ -12,7 +12,11 @@ export class LibControlHttpInterceptor implements HttpInterceptor {
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
 
     // 1. Se for Login ou Refresh, passa direto sem mexer
-    if (req.url.includes('/auth/login') || req.url.includes('/auth/refresh') || req.url.includes('/users')) {
+    if (
+      req.url.includes('/auth/login')
+      || req.url.includes('/auth/refresh')
+      || (req.method === 'POST' && req.url.endsWith('/user'))
+    ) {
       return next.handle(req);
     }
 
